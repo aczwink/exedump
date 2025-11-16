@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (c) 2024-2025 Amir Czwink (amir130@hotmail.de)
  *
  * This file is part of exedump.
  *
@@ -17,6 +17,7 @@
  * along with exedump.  If not, see <http://www.gnu.org/licenses/>.
  */
 #include "PortableExecutable.hpp"
+#include "ResourcesTable.hpp"
 //Namespaces
 using namespace StdXX::CommandLine;
 
@@ -52,6 +53,19 @@ int32 Main(const String& programName, const FixedArray<String>& args)
 	}
 	if(pe.TrailingData().Size() > 0)
 		stdOut << u8"Trailing data exists with size: " << String::FormatBinaryPrefixed(pe.TrailingData().Size()) << endl;
+
+	if(pe.SectionMetadata().Contains(u8".rsrc"))
+	{
+		const auto& buffer = pe.GetResourcesSection();
+		BufferInputStream bufferInputStream(buffer.Data(), buffer.Size());
+		ResourcesTable table(pe.SectionMetadata().Get(u8".rsrc").PointerToRawData, bufferInputStream);
+
+		stdOut << u8"String table:" << endl;
+		for(const auto& kv : table.StringTable())
+		{
+			stdOut << kv.key << u8" -> " << kv.value << endl;
+		}
+	}
 
 	return EXIT_SUCCESS;
 }

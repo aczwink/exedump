@@ -9,5 +9,5 @@ XPC_SetCompileDefinitions()
 
 find_package(StdPlusPlus REQUIRED)
 
-add_executable(exedump src/main.cpp src/PortableExecutable.hpp src/PortableExecutable.cpp)
+add_executable(exedump src/main.cpp src/PortableExecutable.hpp src/PortableExecutable.cpp src/ResourcesTable.cpp src/ResourcesTable.hpp)
 target_link_libraries(exedump LINK_PUBLIC Std++ Std++Static)
